@@ -15,6 +15,9 @@ Preserving and optimizing real gfx906 support is the fork's purpose: upstream's 
 support must not replace it. MI50 has archived hardware validation; MI60 still needs its own testing.
 All project documentation and maintenance notes must be written in English. Preserve raw test inputs and captured output verbatim as evidence.
 
+For assigned HomeLab work, read the [HomeLab guide and task queue](docs/lab/README.md)
+before taking a task. Use the access instructions for the assigned machine.
+
 1. **Read the device record before operating the machine.** The T5810 authority record is
    `/Users/chris/dev/local_devices/t5810/README.md`. Use its documented `chris@t5810` SSH entry;
    do not guess accounts, scan ports, or search unrelated projects for credentials.
