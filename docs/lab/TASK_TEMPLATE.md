@@ -12,10 +12,16 @@ State the question to answer or the work to deliver.
 
 ## Acceptance criteria
 
-- [ ] Describe a result that can be checked.
+- [ ] Describe a result that can be checked. Update this checklist in place.
+
+## Results
+
+Add the observations and their sources. Name any unverified fields and the
+next step that depends on them. Give an evidence ID and filenames for captures
+kept on HomeLab.
 
 ## Task log
 
-Append an entry for each attempt. Record the time in UTC, worker label, source
-revision, actions, outcome, and links to evidence. Include skipped checks with
-a reason and the next required action when work is blocked or needs an update.
+Append claim and outcome entries for each attempt. Use observed UTC times.
+For a claim, include the worker label and queue revision. For an outcome, give
+the status and any action needed before the task or its follow-up can proceed.

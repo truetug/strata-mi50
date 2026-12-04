@@ -19,22 +19,34 @@ is the task status. Create a status folder on the first move into it.
    Give the agent the task ID and the checkout or revision containing the task.
 2. The agent reads the [HomeLab guide](README.md) and the task. Move a ready task
    to `in-progress` before starting work. Keep its file name and record the
-   time, worker label, and source revision in the task log.
-3. Work within the task's scope. Append the actual setup, actions, results,
-   checks, and evidence to the task. Record failed or skipped checks and why.
+   observed UTC time, worker label, and queue revision in the task log.
+3. Work within the task's scope. Append the actual setup, actions, and results.
+   Update the original acceptance checklist in place. For each failed or skipped
+   check, record the reason and the evidence available. Where a criterion
+   allows an unknown value, record the missing field and why. A required
+   criterion left open calls for `blocked` or `needs-update`.
 4. Save the updated file and move it to the relevant outcome folder. In
    `blocked`, name what must happen before work can resume. In `needs-update`,
    name what must change in the task or which result needs a fresh run.
-   Return the task ID, outcome, and current file path or commit to the coordinator.
+   After the push succeeds, report the task ID, status, published commit,
+   and any open prerequisite for the next task. If the result is still local,
+   say so in the reply.
 5. The coordinator moves a resolved task back to `ready` when it can be
    run again. The coordinator can move a done task to `needs-update` when its
    baseline needs a new measurement. Keep previous attempts and evidence in the
    same file. Add each new attempt as another log entry.
 
-The coordinator assigns one agent per task ID. If an assigned task has moved
-since handoff, check the current status with the coordinator before working
-on an older copy. Resume an interrupted attempt with its current owner, or
-record a reassignment before another worker takes over.
+The coordinator assigns one agent per task ID. A retry or repeated Telegram
+message for a task already in `done` should return its existing result.
+The coordinator reopens the card before any new run. If a task has moved
+since handoff, check its current status before working from an older copy.
+Resume an interrupted attempt with its current owner, or record a
+reassignment before another worker takes over.
+
+Before committing, review the shared summary for credentials, per-host paths,
+and private service endpoints. For local-only evidence, use an evidence ID
+and filenames the operator can resolve on HomeLab. Keep the captured files
+in the operator's directory.
 
 ## Sync between checkouts
 

@@ -17,14 +17,23 @@ assignment and its results in one Markdown file.
 
 ## Measurements
 
-Record the source commit, engine and ROCm versions, hardware and GPU count,
-model revision and quantization, workload, cache state, and MTP setting. Keep
-decode, real prefill, and effective prefill rates distinct as described in the
-repository rules. Link the evidence from the task. Use the existing
-`docs/gfx906-results/` and `docs/bench-results/` locations as applicable.
-Keep raw evidence verbatim where it was captured. Review it before sharing and
-link to a local copy if it contains private data or is too large for Git.
+Record the engine version and executable identity, build source commit,
+ROCm version, hardware and GPU count, model revision and quantization,
+workload, cache state, and MTP setting. Record the queue revision separately
+in the task log. If the build used local changes, identify the patch or its
+digest. If the source tree cannot be tied to the running binary, mark the
+build provenance unverified. For a sharded model, identify the manifest
+or record the revision and the hashes of the files used for the run.
+
+Label launch settings and effective engine settings with their sources.
+Name the tool and units for hardware measurements. For PCIe, record the
+negotiated link. For VRAM, use the same units for capacity and usage.
+
+Keep decode, real prefill, and effective prefill rates distinct as described
+in the repository rules. Use the existing `docs/gfx906-results/` and
+`docs/bench-results/` locations when evidence belongs in Git. Keep raw
+captures verbatim at the source. List only the evidence ID and filenames
+for captures that stay on HomeLab.
 
 The first milestone is a repeatable baseline for the installed HomeLab setup.
-The queue starts with an inventory to document that setup before a benchmark
-task specifies the model, workload, and run conditions.
+Use the inventory to pin the build and model before comparing benchmark runs.
