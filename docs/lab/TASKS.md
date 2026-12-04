@@ -16,10 +16,13 @@ is the task status. Create a status folder on the first move into it.
 
 1. The coordinator copies the [template](TASK_TEMPLATE.md) into `tasks/ready/`,
    assigns a unique ID, and fills in the target, scope, and acceptance criteria.
-   Give the agent the task ID and the checkout or revision containing the task.
-2. The agent reads the [HomeLab guide](README.md) and the task. Move a ready task
-   to `in-progress` before starting work. Keep its file name and record the
-   observed UTC time, worker label, and queue revision in the task log.
+   Give the agent the task ID, queue checkout, and branch `tug/strata-lab`.
+   Use the same handoff for an operator who receives separate runtime instructions.
+2. The agent syncs the designated queue checkout, then reads the
+   [repository rules](../../AGENTS.md), the [HomeLab guide](README.md), and the task.
+   Move a ready task to `in-progress` before starting work. Keep its file name
+   and record the observed UTC time, worker label, and queue revision in the
+   task log.
 3. Work within the task's scope. Append the actual setup, actions, and results.
    Update the original acceptance checklist in place. For each failed or skipped
    check, record the reason and the evidence available. Where a criterion
@@ -50,14 +53,16 @@ in the operator's directory.
 
 ## Sync between checkouts
 
-Use a separate checkout on HomeLab for queue work. The queue branch is
-`tug/strata-lab` on `origin`. Keep its published history intact. Rebase local,
-unpublished code branches as needed to pick up `mi50` updates.
+Use the designated HomeLab checkout for queue work. Commit and publish
+card changes on `tug/strata-lab`. Keep its published history intact.
+Code branches can take source updates from `mi50`.
 
-1. Before taking a task, switch to the queue branch in a clean checkout and
-   pull its latest state.
+1. At the start of every assignment, check the branch and worktree in the
+   designated queue checkout. Switch there with a clean worktree and pull
+   before editing a card.
 
    ```sh
+   git status --short --branch
    git switch tug/strata-lab
    git pull --ff-only origin tug/strata-lab
    ```
@@ -69,13 +74,19 @@ unpublished code branches as needed to pick up `mi50` updates.
    push means the claim has not been shared. Fetch and check the current
    status before trying again.
 3. At the end of the attempt, commit the result, status move, and any small
-   evidence approved for Git. Push the commit to return the result. If the
-   push is rejected, keep the local commit, fetch, and check the remote task.
+   evidence approved for Git. Confirm the current branch is `tug/strata-lab`
+   before committing and pushing to `origin/tug/strata-lab`. If the push is
+   rejected, keep the local commit, fetch, and check the remote task.
    Rebase unpublished commits only if the remote still has your claim and
    the updates do not conflict. If someone changed the task, coordinate
    before pushing. Use a normal push for every update.
 4. The coordinator uses the same pull, commit, and push cycle when adding a
    task, revising it, or returning it to `ready`.
+
+If a result was recorded on a temporary branch, keep that branch and its
+commits. Pull the shared queue in its clean checkout and apply only the
+reviewed card update there. For work an operator completed outside the queue,
+record the verified outcome and move the current card to its new status.
 
 After each move, use `git mv` to stage the rename and `git add` on the moved
 file after editing the log. Review `git diff --cached` before committing.

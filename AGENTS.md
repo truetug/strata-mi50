@@ -15,8 +15,11 @@ Preserving and optimizing real gfx906 support is the fork's purpose: upstream's 
 support must not replace it. MI50 has archived hardware validation; MI60 still needs its own testing.
 All project documentation and maintenance notes must be written in English. Preserve raw test inputs and captured output verbatim as evidence.
 
-For assigned HomeLab work, read the [HomeLab guide and task queue](docs/lab/README.md)
-before taking a task. Use the access instructions for the assigned machine.
+For HomeLab `LAB-*` and `HW-*` tasks, start in the designated queue checkout
+on `tug/strata-lab` and read the [task rules](docs/lab/TASKS.md) before acting.
+Publish task claims, results, and status moves to `origin/tug/strata-lab`.
+Use the [HomeLab guide](docs/lab/README.md) and the assigned machine's access
+instructions. The `mi50` and `gfx906` branch references describe fork maintenance.
 
 1. **Read the device record before operating the machine.** The T5810 authority record is
    `/Users/chris/dev/local_devices/t5810/README.md`. Use its documented `chris@t5810` SSH entry;
