@@ -28,4 +28,8 @@ No results recorded.
 
 ## Task log
 
-Blocked on a verified LAB-003 cutover and the LAB-004 manifest.
+- 2026-12-04: unblocked — LAB-003 records a verified cutover and LAB-004 has
+  published the reference manifest. The reviewed 0.1.72 image is serving the
+  IQ4_XS model on both MI50 cards with the MTP draft active.
+- 2026-12-04: opened for the Hermes agent; claim it by moving this file to
+  `in-progress` and recording the claim here.
