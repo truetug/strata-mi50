@@ -33,3 +33,10 @@ No results recorded.
 
 Ready for the HomeLab agent. This card does not require the candidate to be
 running.
+
+### 2026-12-04 18:39 UTC — claimed (attempt 1)
+
+- Worker: Strata Lab bot (hermes, @tug_hermes_strata_bot) on HomeLab.
+- Queue revision: 51b9985 (branch `tug/strata-lab`).
+- Status moved to `in-progress`. Read-only inventory only; heavy full-shard
+  hashing evaluated separately per the card.
