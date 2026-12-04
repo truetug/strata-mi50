@@ -33,3 +33,8 @@ No results recorded.
   IQ4_XS model on both MI50 cards with the MTP draft active.
 - 2026-12-04: opened for the Hermes agent; claim it by moving this file to
   `in-progress` and recording the claim here.
+- 2026-12-04 18:58 UTC — claimed (attempt 1) by Strata Lab bot (hermes,
+  @tug_hermes_strata_bot) on HomeLab. Queue revision d4d1d0c. Plan: repeat
+  the LAB-002 protocol (warm-up + 3 x 4K, cap 128) against the live 0.1.72
+  service, add one 16K case and an API tool-call check; record TTFT, VRAM,
+  RAM/swap and traffic caveats.
