@@ -31,4 +31,8 @@ repeatable prefill and decode benchmark.
 
 ## Task log
 
-No attempts recorded.
+### 2026-12-04 11:57 UTC — claimed (attempt 1)
+
+- Worker: Strata Lab bot (hermes, @tug_hermes_strata_bot) on HomeLab.
+- Source revision: 7e9209a87b5439b4aead937649d351afef4b072b (branch `tug/strata-lab`).
+- Status moved to `in-progress`; read-only inspection started.
