@@ -49,4 +49,10 @@ No results recorded.
 
 ## Task log
 
-No attempts recorded.
+### 2026-12-04 12:55 UTC — claimed (attempt 1)
+
+- Worker: Strata Lab bot (hermes, @tug_hermes_strata_bot) on HomeLab.
+- Queue revision: 4ab2971 (branch `tug/strata-lab`).
+- Status moved to `in-progress`. Measurement plan per the card: `warmup`
+  plus `performance-prompt-4k-r1..r3` fixtures, one request at a time,
+  cap 128 tokens, against the running service only.
