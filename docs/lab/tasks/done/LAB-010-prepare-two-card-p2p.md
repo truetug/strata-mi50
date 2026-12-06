@@ -84,10 +84,10 @@ change on the host).
   `BASE=strata-mi50:0.2.24-d9b4e0486`, and parameterize the exe name and
   lane default in `split-config.py` (one variable each). Keep the measured
   gfx906 env set (`FNX_PF_RCCL=0`: RCCL failed the warm-up on this card).
-  `run-split.sh` already takes every GPU and refuses to start beside
-  another server, which is the right behavior for a 2-card window.
+  `run-split.sh` guards its known four-card container names. Its two-card
+  HomeLab caller also needs to check `strata-new` and GPU ownership.
 
-### 2. Resource estimate and headroom
+### 2. Historical resource estimate (superseded)
 
 Verified inputs:
 
@@ -130,7 +130,26 @@ unverified unless stated):
     No host change is needed for either.
 - Host RAM fits: the split needs ~43-47 GiB; 69 GiB were available.
 
-### 3. Follow-up procedures (runnable)
+### 3. Verified GGUF sizes and open fit check
+
+- A read-only pass with the repository's `GGUFReader` verified all three
+  shards and all 1,224 tensor entries. The files total 93,682,584,224 B
+  (87.25 GiB). The 144 routed-expert weights from all 48 layers total
+  59,519,795,200 B (55.43 GiB). Equal raw sharding gives 29,759,897,600 B
+  (27.72 GiB) per GPU. On-disk weight bytes are a lower-bound input for
+  device allocations, which may have layout overhead.
+- Token embeddings account for 29,475,568,640 B (27.45 GiB), and the
+  other tensors for 4,676,195,840 B (4.36 GiB) across the model. The split
+  can replicate some allocations, so half of those file bytes is not a
+  VRAM estimate.
+- The KV paragraph above mixed bytes with larger units and its capacity
+  conclusion is superseded. The engine's actual KV layout, dense tensors,
+  reserve, and scratch buffers still determine 4K/16K fit. Read the
+  allocations during the later isolated split-engine load.
+- Prepare the image and HomeLab launcher guard under LAB-011 before
+  attempting the procedures below.
+
+### 4. Follow-up procedures (after LAB-011)
 
 Procedure A — HIP peer self-test (both directions):
 
@@ -188,3 +207,6 @@ Procedure B — P2P vs host exchange, same binary:
   lines). The per-tensor quant-type sweep over shards 2 and 3 did not
   complete; the expert total stays an estimate, flagged for the
   operator-window dry-load.
+
+- 2026-12-06: coordinator verified the GGUF metadata and corrected the
+  size and launcher assumptions. LAB-011 prepares the separate image.
