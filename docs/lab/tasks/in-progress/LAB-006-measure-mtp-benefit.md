@@ -41,3 +41,13 @@ No results recorded.
 - 2026-12-06: The operator delegated execution to the Strata Hermes worker.
   LAB-009 and LAB-005 are done. Opened for a controlled run when the
   HomeLab service is idle.
+- 2026-12-06 14:55 UTC — claimed (attempt 1) by Strata Lab bot (hermes,
+  @tug_hermes_strata_bot) on HomeLab. Queue revision 33b72f9. Plan: MTP-on
+  phase on the live service, then one controlled container restart with MTP
+  off on the same image, model and request recipe (LAB-009 fixtures,
+  warm-up + 3 x 4K + 3 x 16K + tool check per mode), then restore the
+  original MTP-on config and container. The MTP-off variant removes
+  `--mtp`/`--spec 4` and adds `--suffix-draft 0 --lookup-max-t 0` so no
+  drafting remains (recorded as a configuration divergence). One host-side
+  shell transaction runs both switches and the restore, because the agent
+  session shares this server.
