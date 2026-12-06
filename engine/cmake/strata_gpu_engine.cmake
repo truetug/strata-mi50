@@ -111,6 +111,15 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
       src/kernels/cuda/nvfp4_decode_sm120_absent.cpp
       src/kernels/hip/hip_unsloth_wmma.cu
       src/kernels/hip/hip_unsloth_dp4a.cu)
+    if(STRATA_HIP_ARCH_LIST STREQUAL "gfx906")
+      # These RDNA-only paths already have gfx906 fallbacks or stubs. Select them
+      # for the experimental HIP backend as well as for the compat backend.
+      set_property(SOURCE
+        src/kernels/cuda/rdna_gr.cu
+        src/kernels/cuda/rdna_mmvq.cu
+        src/kernels/cuda/megakernel_gdn.cu
+        APPEND PROPERTY COMPILE_DEFINITIONS STRATA_HIP_GFX906=1)
+    endif()
   endif()
   if(STRATA_ISA_FLOOR STREQUAL "avx")
     if(MSVC)
