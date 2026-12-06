@@ -54,3 +54,7 @@ No results recorded.
 
 - 2026-12-06: opened for the Hermes worker. LAB-010 preparation is done.
   The source-based metadata totals are recorded in LAB-010.
+- 2026-12-06T16:44Z: claimed by worker `hermes@homelab`, queue revision
+  `3c6ee95`. Source worktree `~/strata-lab-worktrees/lab-011` on branch
+  `tug/lab-011_split-2-image`, started from the pinned mi50 revision
+  `d9b4e0486`.
