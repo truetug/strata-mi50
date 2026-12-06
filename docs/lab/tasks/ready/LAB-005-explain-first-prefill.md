@@ -7,10 +7,15 @@ prefill seen in the HomeLab A/B run.
 
 ## Setup and scope
 
-- Start from LAB-009 and hold the model, MTP and request bodies fixed.
+- Use the live [LAB-009 profile](../done/LAB-009-measure-candidate-baseline.md)
+  and its 4K request fixtures. Hold the model, MTP, effective settings and
+  request parameters fixed.
 - In the assigned trial window measure after startup, on a warmed engine with
   a fresh prefix, and with explicit prefix reuse. Record the observed
-  filesystem-cache state and cached tokens separately.
+  filesystem-cache state and cached tokens separately. Use the same request
+  body for explicit prefix reuse.
+- Restart only the existing Strata service in the approved window. Record
+  the service health and effective profile after the run.
 - Queue a separate comparison of prefill 1024 and 2048 after characterizing
   the startup effect.
 
@@ -28,4 +33,6 @@ No results recorded.
 
 ## Task log
 
-Blocked on LAB-009 and an approved startup-test window.
+- Initially blocked on LAB-009 and an approved startup-test window.
+- 2026-12-06: LAB-009 is done. The operator approved the startup-test
+  window for LAB-005. Opened for Hermes to claim and run on HomeLab.
