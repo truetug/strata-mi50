@@ -43,3 +43,8 @@ No results recorded.
 ## Task log
 
 - 2026-12-06: opened for the Hermes worker to prepare the two-MI50 P2P trial.
+- 2026-12-06T15:38Z: claimed by worker `hermes@homelab`, queue revision
+  `1459cbd`. Read-only preflight: both MI50 cards are visible and responding
+  (rocm-smi in the service container); VRAM on both is held by the running
+  Strata service, so any GPU probe still needs its operator window.
+  Preparation here is read-only and proceeds.
