@@ -5,20 +5,28 @@
 #
 # Build from the repository root:
 #   docker build --build-arg BASE=strata-mi50 -t strata-mi50-split -f deploy/mi50/Dockerfile.split .
+# CARDS picks the compiled card count (default 4, the measured deployment; 2 is the LAB-011 two-card trial):
+#   docker build --build-arg BASE=strata-mi50:0.2.24-d9b4e0486 --build-arg CARDS=2 --build-arg BUILD_JOBS=4 \
+#     -t strata-mi50-split-2:0.2.24-lab011 -f deploy/mi50/Dockerfile.split .
 
 ARG BASE=strata-gfx906:0.2.12-mi50-vision
 FROM ${BASE}
+
+# CARDS is the compiled card count; BUILD_JOBS caps the parallel compile (the host may have far more cores than the build should take).
+ARG CARDS=4
+ARG BUILD_JOBS=4
+ENV STRATA_SPLIT_CARDS=${CARDS}
 
 COPY . /tmp/src
 # 0.2.19: the build root is engine/ (the split engine builds from engine/src/split); serve/ lives under terminal/.
 # The vendored engine/third_party/strata-ggml sits at the fork's llama.cpp pin (3cf03257), so no -DSTRATA_GGML_DIR.
 RUN cmake -S /tmp/src/engine -B /tmp/b -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DSTRATA_ENABLE_HIP=ON -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_EXPERIMENTAL_GFX906=ON -DCMAKE_HIP_ARCHITECTURES=gfx906 \
-        -DSTRATA_BUILD_TESTS=OFF -DSTRATA_BUILD_SPLIT=ON -DSTRATA_SPLIT_CARDS=4 -DSTRATA_PORTABLE=ON \
+        -DSTRATA_BUILD_TESTS=OFF -DSTRATA_BUILD_SPLIT=ON -DSTRATA_SPLIT_CARDS=${CARDS} -DSTRATA_PORTABLE=ON \
         -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_CXX_COMPILER=/usr/bin/c++ \
         -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ -DCMAKE_PREFIX_PATH=/opt/rocm \
-    && cmake --build /tmp/b -j "$(nproc)" --target strata-split-4 \
-    && cp /tmp/b/src/split/strata-split-4 /opt/strata/engine/strata-split-4 \
+    && cmake --build /tmp/b -j "${BUILD_JOBS}" --target strata-split-${CARDS} \
+    && cp /tmp/b/src/split/strata-split-${CARDS} /opt/strata/engine/strata-split-${CARDS} \
     && cp -r /tmp/src/terminal/serve/. /opt/strata/terminal/serve/ \
     && cp /tmp/src/deploy/mi50/split-entry.sh /tmp/src/deploy/mi50/split-config.py /opt/strata/ \
     && chmod 755 /opt/strata/split-entry.sh \
