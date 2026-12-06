@@ -36,3 +36,10 @@ No results recorded.
 - Initially blocked on LAB-009 and an approved startup-test window.
 - 2026-12-06: LAB-009 is done. The operator approved the startup-test
   window for LAB-005. Opened for Hermes to claim and run on HomeLab.
+- 2026-12-06 13:13 UTC — claimed (attempt 1) by Strata Lab bot (hermes,
+  @tug_hermes_strata_bot) on HomeLab. Queue revision see the claim
+  commit. Plan: one approved restart of the existing service; three
+  conditions on the fixed 4K fixture set — A after startup (first three
+  4K requests), B warmed engine with fresh prefixes, C explicit prefix
+  reuse with one repeated request body; record page-cache state
+  (mincore sampling) and cached tokens separately.
